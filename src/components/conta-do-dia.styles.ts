@@ -25,6 +25,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: Spacing.two,
   },
+  // A data e o "hoje" (S10.4). Sem espaço ao lado, o selo desce para a linha de baixo.
+  titulo: {
+    flexShrink: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+  },
   data: {
     flexShrink: 1,
     fontSize: 20,
