@@ -7,6 +7,7 @@
 import { agenda, custos, precos, produtores, rota } from '@/data/dados';
 import type { Aviso } from '@/utils/agenda';
 import { caixasValem, motivoParaNaoMudar } from '@/utils/aviso';
+import { diasDaSemana } from '@/utils/calendario';
 import { chaveDaEntrega, type CaixasPorFruta, type Entregas } from '@/utils/coleta';
 import {
   errosDoProdutor,
@@ -149,6 +150,21 @@ export function comPrecoCombinado(estado: EstadoCacua, id: number, fracao: numbe
       if (produtor.id !== id) return produtor;
       return fracao === null ? semPrecoCombinado(produtor) : { ...produtor, pagoProdutor: fracao };
     }),
+  };
+}
+
+/**
+ * Começa a semana nova (S10.2): a agenda passa a ter os 7 dias a partir de `hoje` ('AAAA-MM-DD'),
+ * todos sem avisos, e as coletas, as confirmações e as entregas começam vazias. Os produtores (com
+ * o preço combinado), os custos e os preços ficam como estão.
+ */
+export function comSemanaNova(estado: EstadoCacua, hoje: string): EstadoCacua {
+  return {
+    ...estado,
+    agenda: diasDaSemana(hoje).map((dia) => ({ ...dia, avisos: [] })),
+    coletas: {},
+    confirmados: [],
+    entregas: {},
   };
 }
 
