@@ -3,6 +3,15 @@
  */
 
 import { capitalizar } from '@/utils/agenda';
+import { periodoDaSemana, segundaDaSemana, somarDias } from '@/utils/calendario';
+
+export function previsaoComDatas<T extends { periodo: string }>(previsao: T[], hoje: string): T[] {
+  const segunda = segundaDaSemana(hoje);
+  return previsao.map((semana, posicao) => ({
+    ...semana,
+    periodo: periodoDaSemana(somarDias(segunda, 7 * posicao)),
+  }));
+}
 
 /** Viagens cheias que as caixas da semana dão, arredondado para baixo: 100 → 1, 131 → 2, 38 → 0. */
 export function viagensCheias(caixas: number, cargaMinima: number) {
