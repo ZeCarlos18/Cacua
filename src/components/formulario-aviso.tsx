@@ -11,13 +11,14 @@ import {
   avisoSemPreco,
   frutaAoTrocarProdutor,
   lerCaixas,
-  rotuloDoDia,
 } from '@/utils/aviso';
+import { quandoEh } from '@/utils/calendario';
+import { hojeNoCelular } from '@/utils/preco-do-ceasa';
 
 import { styles } from './formulario-aviso.styles';
 
 type FormularioAvisoProps = {
-  /** Os dias da agenda (Qua 30/set, Qui 01/out...). */
+  /** Os dias da agenda (Quarta 30/set, Quinta 01/out...). */
   dias: { dia: string; data: string }[];
   produtores: { id: number; nome: string; frutas: string[] }[];
   /** Para avisar quando a fruta não tem preço do Ceasa. */
@@ -39,6 +40,7 @@ export function FormularioAviso({ dias, produtores, precos, onSalvar }: Formular
   const produtor = produtores.find((item) => item.id === produtorId);
   const pronto = avisoPronto({ data, produtor: produtorId, fruta, caixas: lerCaixas(textoCaixas) });
   const semPreco = avisoSemPreco(fruta, precos);
+  const hoje = hojeNoCelular();
 
   function escolherProdutor(id: number) {
     const novo = produtores.find((item) => item.id === id);
@@ -53,7 +55,11 @@ export function FormularioAviso({ dias, produtores, precos, onSalvar }: Formular
       keyboardShouldPersistTaps="handled">
       <Secao titulo="Dia">
         <Pilulas
-          opcoes={dias.map((dia) => ({ valor: dia.data, texto: rotuloDoDia(dia) }))}
+          // "Quinta 01/out · hoje" (S10.4).
+          opcoes={dias.map((dia) => ({
+            valor: dia.data,
+            texto: [`${dia.dia} ${dia.data}`, quandoEh(dia.data, hoje)].filter(Boolean).join(' · '),
+          }))}
           escolhida={data}
           onEscolher={setData}
         />

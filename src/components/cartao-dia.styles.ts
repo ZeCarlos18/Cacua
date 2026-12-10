@@ -21,6 +21,13 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
     gap: Spacing.one,
   },
+  // A data e o "hoje" (S10.4). Sem espaço ao lado, o selo desce para a linha de baixo.
+  titulo: {
+    flexShrink: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+  },
   data: {
     flexShrink: 1,
     // Centraliza a data com o primeiro selo (26 de altura, a data tem 24).
