@@ -4,17 +4,25 @@
  * estado.ts). `hoje` é 'AAAA-MM-DD', como no calendario.ts.
  */
 
-import { dataCompleta } from '@/utils/calendario';
+import { dataCompleta, diasDaSemana } from '@/utils/calendario';
 
 type DiaDaAgenda = { data: string; avisos: { caixas: number }[] };
 
 /**
  * A agenda é de outra semana quando o último dia dela já passou. No último dia ainda não: com a
  * agenda de 30/set a 03/out, em 03/out é false, e em 04/out é true. Agenda vazia: false.
+ *
+ * Como a data da agenda não tem ano, meses depois "03/out" passa a ser lido como o outubro
+ * seguinte. A semana criada pelo app não passa de 6 dias à frente de hoje, então um último dia mais
+ * longe que isso também é de outra semana.
  */
 export function agendaDeOutraSemana(agenda: { data: string }[], hoje: string) {
   const ultimo = agenda[agenda.length - 1];
-  return ultimo !== undefined && dataCompleta(ultimo.data, hoje) < hoje;
+  if (ultimo === undefined) return false;
+
+  const data = dataCompleta(ultimo.data, hoje);
+  const fimDaSemanaDeHoje = dataCompleta(diasDaSemana(hoje)[6].data, hoje);
+  return data < hoje || data > fimDaSemanaDeHoje;
 }
 
 /** "30/set a 03/out": o primeiro e o último dia da agenda. Agenda vazia: "". */

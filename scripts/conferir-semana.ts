@@ -25,6 +25,10 @@ conferir('Em 04/10 (o dia depois do último), é de outra semana', agendaDeOutra
 conferir('Em 03/10 (o último dia é hoje), não é', !agendaDeOutraSemana(inicio.agenda, '2026-10-03'));
 conferir('Em 30/09 (o primeiro dia), não é', !agendaDeOutraSemana(inicio.agenda, '2026-09-30'));
 conferir('Agenda vazia: não é', !agendaDeOutraSemana([], '2026-12-10'));
+// Meses sem abrir o app: "03/out" é lido como o outubro seguinte, e continua sendo de outra semana
+conferir('Em 04/04/2027, ainda é de outra semana', agendaDeOutraSemana(inicio.agenda, '2027-04-04'));
+conferir('Em 01/05/2027, também', agendaDeOutraSemana(inicio.agenda, '2027-05-01'));
+conferir('Em 27/09 (o último dia está a 6 dias), não é', !agendaDeOutraSemana(inicio.agenda, '2026-09-27'));
 
 // O que a semana atual tem
 conferir('periodoDaAgenda: "30/set a 03/out"', periodoDaAgenda(inicio.agenda) === '30/set a 03/out');
