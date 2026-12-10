@@ -10,7 +10,9 @@ import { Selo } from '@/components/selo';
 import { Spacing } from '@/constants/theme';
 import type { agenda, custos as custosDoColetor } from '@/data/dados';
 import type { Produtor } from '@/state/estado';
+import { quandoEh } from '@/utils/calendario';
 import { custoPorCaixa, quemAvisou, textoDaPorcentagem, textoDoKm } from '@/utils/conta';
+import { hojeNoCelular } from '@/utils/preco-do-ceasa';
 import { diaTemCombinado } from '@/utils/produtores';
 import { formatarReais, type calcularLucroDoDia } from '@/utils/calculos';
 
@@ -64,15 +66,23 @@ export function ContaDoDia({
   const alturaDaBarra = useHeaderHeight();
   // A posição do aviso com o "Mudar" aberto: um de cada vez.
   const [aberto, setAberto] = useState<number | null>(null);
+  // "hoje", "amanhã" ou "ontem" ao lado da data (S10.4).
+  const quando = quandoEh(dia.data, hojeNoCelular());
+  const titulo = (
+    <View style={styles.titulo}>
+      <Text style={styles.data} accessibilityRole="header">
+        {dia.dia} {dia.data}
+      </Text>
+      {quando ? <Selo texto={quando} cor="neutro" /> : null}
+    </View>
+  );
 
   // Todos os avisos saíram (S7.2): sem viagem, não há conta nem coleta para confirmar.
   if (dia.avisos.length === 0) {
     return (
       <ScrollView style={styles.tela} contentContainerStyle={styles.conteudo}>
         <View style={styles.cartao}>
-          <Text style={styles.data} accessibilityRole="header">
-            {dia.dia} {dia.data}
-          </Text>
+          {titulo}
           <Text style={styles.semAviso}>Nenhum aviso neste dia.</Text>
         </View>
       </ScrollView>
@@ -89,9 +99,7 @@ export function ContaDoDia({
         contentContainerStyle={[styles.conteudo, { paddingBottom: insets.bottom + Spacing.four }]}>
         <View style={styles.cartao}>
           <View style={styles.cabecalho}>
-            <Text style={styles.data} accessibilityRole="header">
-              {dia.dia} {dia.data}
-            </Text>
+            {titulo}
             <Selo texto={conta.selo} />
           </View>
           <BarraCarga caixas={conta.caixas} cargaMinima={cargaMinima} />

@@ -10,6 +10,7 @@ import {
   comPrecoCombinado,
   comProdutor,
   comProdutorEditado,
+  comSemanaNova,
   estadoInicial,
   semAviso,
   semColeta,
@@ -68,6 +69,11 @@ type ValorCacua = EstadoCacua & {
   desfazerConfirmacao: (data: string) => void;
   /** Volta tudo para os valores do dados.js e apaga o que foi salvo no celular. */
   restaurarPadrao: () => void;
+  /**
+   * Troca a agenda pelos 7 dias a partir de `hoje` (S10.2), sem avisos, coletas, confirmações nem
+   * entregas. Os produtores, os custos e os preços ficam.
+   */
+  comecarSemanaNova: (hoje: string) => void;
   /**
    * Troca o estado inteiro pelo do backup (S9.3), que já passou pelo `lerBackup`, e guarda no celular.
    * As contas de login não mudam.
@@ -165,6 +171,7 @@ export function CacuaProvider({ children }: CacuaProviderProps) {
     desfazerColeta: (data, produtor) => setEstado((atual) => semColeta(atual, data, produtor)),
     confirmarDia: (data) => setEstado((atual) => comConfirmacao(atual, data)),
     desfazerConfirmacao: (data) => setEstado((atual) => semConfirmacao(atual, data)),
+    comecarSemanaNova: (hoje) => setEstado((atual) => comSemanaNova(atual, hoje)),
     restaurarPadrao: () => {
       const padrao = estadoInicial();
       naoSalvar.current = padrao;
