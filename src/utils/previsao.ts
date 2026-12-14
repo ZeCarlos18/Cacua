@@ -3,6 +3,20 @@
  */
 
 import { capitalizar } from '@/utils/agenda';
+import { periodoDaSemana, segundaDaSemana, somarDias } from '@/utils/calendario';
+
+/**
+ * As semanas da Previsão com as datas de verdade (S10.3): a primeira é a semana de hoje, de segunda
+ * a domingo, e as outras vêm de 7 em 7 dias. Só o `periodo` muda; em 10/12/2026, a primeira é
+ * "07 – 13/dez".
+ */
+export function previsaoComDatas<T extends { periodo: string }>(previsao: T[], hoje: string): T[] {
+  const segunda = segundaDaSemana(hoje);
+  return previsao.map((semana, posicao) => ({
+    ...semana,
+    periodo: periodoDaSemana(somarDias(segunda, 7 * posicao)),
+  }));
+}
 
 /** Viagens cheias que as caixas da semana dão, arredondado para baixo: 100 → 1, 131 → 2, 38 → 0. */
 export function viagensCheias(caixas: number, cargaMinima: number) {

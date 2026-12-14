@@ -15,7 +15,7 @@ function paraDate(data: string) {
   return new Date(Date.UTC(ano, mes - 1, dia));
 }
 
-function somarDias(data: string, dias: number) {
+export function somarDias(data: string, dias: number) {
   return new Date(paraDate(data).getTime() + dias * DIA_EM_MS).toISOString().slice(0, 10);
 }
 
