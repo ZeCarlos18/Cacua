@@ -18,7 +18,7 @@ import { styles } from './painel-inicio.styles';
 type ResumoDoDia = ReturnType<typeof resumoDoDia>;
 
 type PainelInicioProps = {
-  /** A rota de hoje (a quinta do dados.js), ou null se o dia não está na agenda. */
+  /** A rota do dia de hoje no celular (S10.6), ou null se a agenda não tem esse dia. */
   hoje: ResumoDoDia | null;
   /** O horário de saída da rota de hoje (rota.saida). */
   saida: string;
@@ -37,7 +37,7 @@ type PainelInicioProps = {
 export function PainelInicio({ hoje, saida, semana, paraConfirmar, semanaFraca, cargaMinima }: PainelInicioProps) {
   return (
     <>
-      {hoje ? <RotaDeHoje hoje={hoje} saida={saida} /> : null}
+      {hoje ? <RotaDeHoje hoje={hoje} saida={saida} /> : <SemRotaDeHoje />}
 
       <View style={styles.cartao}>
         <Text style={styles.tituloSecao} accessibilityRole="header">
@@ -103,6 +103,18 @@ export function PainelInicio({ hoje, saida, semana, paraConfirmar, semanaFraca, 
         <BotaoConvidar />
       </View>
     </>
+  );
+}
+
+/** No lugar da rota de hoje quando a agenda não tem o dia de hoje (S10.6). */
+function SemRotaDeHoje() {
+  return (
+    <View style={styles.cartao}>
+      <Text style={styles.rotulo} accessibilityRole="header">
+        Rota de hoje
+      </Text>
+      <Text style={styles.detalhe}>Sem rota para hoje. A agenda não tem o dia de hoje.</Text>
+    </View>
   );
 }
 
