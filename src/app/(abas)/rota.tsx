@@ -13,6 +13,8 @@ import { rotuloDoDia } from '@/utils/aviso';
 import { diaComEntregas } from '@/utils/coleta';
 import { combinadosDos } from '@/utils/produtores';
 import { diaPeloId } from '@/utils/conta';
+import { diaDeHoje, diaParaAbrir } from '@/utils/hoje';
+import { hojeNoCelular } from '@/utils/preco-do-ceasa';
 import { montarRota } from '@/utils/rota';
 import { nomesDosProdutores, subtituloDaRota } from '@/utils/rota-do-dia';
 
@@ -30,8 +32,10 @@ export default function RotaScreen() {
   const { agenda, produtores, custos, precos, coletas, confirmados, entregas, registrarColeta, desfazerColeta } =
     useCacua();
   const { dia: id } = useLocalSearchParams<{ dia?: string }>();
-  // Sem dia no endereço (ou com um que não está na agenda), começa no dia da rota do dados.js (a quinta).
-  const dia = (id ? diaPeloId(agenda, id) : undefined) ?? agenda.find((item) => item.data === rota.data);
+  // Sem dia no endereço (ou com um que não está na agenda), abre no dia de hoje no celular ou, sem ele,
+  // no próximo da agenda (diaParaAbrir, S10.6).
+  const hoje = hojeNoCelular();
+  const dia = (id ? diaPeloId(agenda, id) : undefined) ?? diaParaAbrir(agenda, hoje);
 
   const escolhaDoDia = (
     <Pilulas
@@ -50,8 +54,9 @@ export default function RotaScreen() {
     );
   }
 
-  // O horário de saída do dados.js é só o da rota de quinta; nos outros dias o app não sabe.
-  const descricao = subtituloDaRota(dia.dia, dia.data === rota.data ? rota.saida : undefined);
+  // O horário de saída do dados.js é o da rota de hoje, como no Início; nos outros dias o app não sabe.
+  const ehHoje = dia.data === diaDeHoje(agenda, hoje)?.data;
+  const descricao = subtituloDaRota(dia.dia, ehHoje ? rota.saida : undefined);
 
   // Todos os avisos do dia saíram (S7.2): sem aviso, não há rota.
   if (dia.avisos.length === 0) {
