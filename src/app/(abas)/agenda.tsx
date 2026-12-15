@@ -24,7 +24,7 @@ export default function AgendaScreen() {
       <Lista>
         {/* A agenda de outra semana: o coletor começa a de hoje (S10.5). */}
         {agendaDeOutraSemana(agenda, hoje) ? (
-          <AvisoSemanaAntiga semana={{ agenda, coletas }} hoje={hoje} onComecar={() => comecarSemanaNova(hoje)} />
+          <AvisoSemanaAntiga semana={{ agenda, coletas }} hoje={hoje} onComecar={comecarSemanaNova} />
         ) : null}
         <BotaoRegistrarAviso />
         {agenda.map((avisado) => {

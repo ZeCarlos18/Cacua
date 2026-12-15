@@ -30,11 +30,7 @@ export default function InicioScreen() {
       <Lista>
         {/* A agenda de outra semana: o coletor começa a de hoje (S10.5). */}
         {agendaDeOutraSemana(estado.agenda, diaDoCelular) ? (
-          <AvisoSemanaAntiga
-            semana={estado}
-            hoje={diaDoCelular}
-            onComecar={() => estado.comecarSemanaNova(diaDoCelular)}
-          />
+          <AvisoSemanaAntiga semana={estado} hoje={diaDoCelular} onComecar={estado.comecarSemanaNova} />
         ) : null}
         {precosAntigos > 0 ? <AvisoPrecoAntigo quantos={precosAntigos} /> : null}
         <PainelInicio
