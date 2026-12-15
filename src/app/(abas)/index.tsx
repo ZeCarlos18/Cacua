@@ -1,4 +1,5 @@
 import { AvisoPrecoAntigo } from '@/components/aviso-preco-antigo';
+import { AvisoSemanaAntiga } from '@/components/aviso-semana-antiga';
 import { Lista } from '@/components/lista';
 import { PainelInicio } from '@/components/painel-inicio';
 import { Tela } from '@/components/tela';
@@ -9,6 +10,7 @@ import { diasSemConfirmacao, primeiraSemanaFraca, resumoDaSemana, resumoDoDia } 
 import { diaDeHoje } from '@/utils/hoje';
 import { frutasComPrecoAntigo, hojeNoCelular } from '@/utils/preco-do-ceasa';
 import { previsaoComDatas } from '@/utils/previsao';
+import { agendaDeOutraSemana } from '@/utils/semana';
 
 /**
  * Início (S6.5): a primeira aba, com o resumo da semana do coletor. Desde o S10.6, "hoje" é o dia do
@@ -28,6 +30,10 @@ export default function InicioScreen() {
   return (
     <Tela titulo="Início" descricao="O resumo da sua semana de coletas.">
       <Lista>
+        {/* A agenda de outra semana: o coletor começa a de hoje (S10.5). */}
+        {agendaDeOutraSemana(estado.agenda, diaDoCelular) ? (
+          <AvisoSemanaAntiga semana={estado} hoje={diaDoCelular} onComecar={estado.comecarSemanaNova} />
+        ) : null}
         {precosAntigos > 0 ? <AvisoPrecoAntigo quantos={precosAntigos} /> : null}
         <PainelInicio
           hoje={hoje ? resumoDoDia(hoje, dados) : null}
